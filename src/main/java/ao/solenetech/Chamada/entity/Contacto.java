@@ -1,10 +1,19 @@
 package ao.solenetech.Chamada.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.UUID;
 
 @Entity
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public class Contacto {
     @Id
     @GeneratedValue
@@ -15,47 +24,6 @@ public class Contacto {
 
     @ManyToOne
     @JoinColumn(name = "user_id")
+    @JsonIgnore
     private User user;
-
-    public Contacto() {
-    }
-
-    public Contacto(User user, String nome, String numero, UUID contactoId) {
-        this.user = user;
-        this.nome = nome;
-        this.numero = numero;
-        this.contactoId = contactoId;
-    }
-
-    public UUID getContactoId() {
-        return contactoId;
-    }
-
-    public void setContactoId(UUID contactoId) {
-        this.contactoId = contactoId;
-    }
-
-    public String getNumero() {
-        return numero;
-    }
-
-    public void setNumero(String numero) {
-        this.numero = numero;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public User getUser() {
-        return user;
-    }
-
-    public void setUser(User user) {
-        this.user = user;
-    }
 }
