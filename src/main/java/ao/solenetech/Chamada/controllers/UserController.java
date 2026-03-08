@@ -41,6 +41,7 @@ public class UserController {
         var user = userService.getUserById(userId);
         return user.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
+
     @PostMapping("/{user_id}")
     public void updateUserById(@PathVariable("user_id") String userId, UpdatUserDto updateUserDto) {
         var userPresent = userRepository.findById(UUID.fromString(userId));
@@ -49,20 +50,25 @@ public class UserController {
 
             if(updateUserDto.nome() != null)
                 user.setNome(updateUserDto.nome());
-
             userRepository.save(user);
         }
     }
-    @GetMapping("/{user_id}/mensagensenviadas")
+
+    @GetMapping("/{user_id}/mensagens/enviadas")
     public ResponseEntity<List<Mensagem>> getMensagensEnviadas(@PathVariable("user_id") String userId){
         var mensagens = mensagemService.mensagensEvviadas(userId);
         return  ResponseEntity.ok(mensagens);
     }
-    @GetMapping("/{user_id}/mensagensrecebidas")
+
+    @GetMapping("/{user_id}/mensagens/recebidas")
     public ResponseEntity<List<Mensagem>> getMensagensRecebidas(@PathVariable("user_id") String userId){
         var mensagens = mensagemService.mensagensRecebidas(userId);
         return  ResponseEntity.ok(mensagens);
     }
 
-
+    @GetMapping("/{user_id}/mensagens")
+    public ResponseEntity<List<Mensagem>> getMensagens(@PathVariable("user_id") String userId){
+        var mensagens = mensagemService.mensagensUser(userId);
+        return  ResponseEntity.ok(mensagens);
+    }
 }

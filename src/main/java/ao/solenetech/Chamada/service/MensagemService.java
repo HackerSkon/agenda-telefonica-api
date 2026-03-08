@@ -6,8 +6,6 @@ import ao.solenetech.Chamada.entity.User;
 import ao.solenetech.Chamada.repositories.MensagemRepository;
 import ao.solenetech.Chamada.repositories.UserRepository;
 import lombok.AllArgsConstructor;
-import org.apache.catalina.connector.Response;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -45,5 +43,9 @@ public class MensagemService {
 
     public List<Mensagem> mensagensRecebidas(String userId) {
         return  mensagemRepository.findByReceberUserId(UUID.fromString(userId));
+    }
+
+    public List<Mensagem> mensagensUser(String userId) {
+        return mensagemRepository.findAllByUser(UUID.fromString(userId));
     }
 }
