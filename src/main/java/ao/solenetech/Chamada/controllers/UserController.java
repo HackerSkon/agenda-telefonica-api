@@ -24,7 +24,6 @@ import java.util.UUID;
 public class UserController {
     private UserService userService;
     private UserRepository userRepository;
-    private MensagemService mensagemService;
 
     @PostMapping
     private ResponseEntity<User> createUser(@RequestBody CreateUserDto createUserDto){
@@ -55,34 +54,6 @@ public class UserController {
         }
     }
 
-    @GetMapping("/{user_id}/mensagens/enviadas")
-    public ResponseEntity<List<Mensagem>> getMensagensEnviadas(@PathVariable("user_id") String userId){
-        var mensagens = mensagemService.mensagensEvviadas(userId);
-        return  ResponseEntity.ok(mensagens);
-    }
 
-    @GetMapping("/{user_id}/mensagens/recebidas")
-    public ResponseEntity<List<Mensagem>> getMensagensRecebidas(@PathVariable("user_id") String userId){
-        var mensagens = mensagemService.mensagensRecebidas(userId);
-        return  ResponseEntity.ok(mensagens);
-    }
-
-    @GetMapping("/{user_id}/mensagens")
-    public ResponseEntity<List<Mensagem>> getMensagens(@PathVariable("user_id") String userId){
-        var mensagens = mensagemService.mensagensUser(userId);
-        return  ResponseEntity.ok(mensagens);
-    }
-    @PostMapping("/{user_id}/mensagens")
-    public ResponseEntity<Mensagem> createMessagem(@PathVariable("user_id") String userId,
-                                   @RequestBody CreateMessagemUserDto createMessagemUserDto){
-        var mensagem = mensagemService.createMensagemUser(userId,createMessagemUserDto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(mensagem);
-    }
-    @GetMapping("/{user_id}/mensagens/{mensagem_id}")
-    public ResponseEntity<Optional<Mensagem>> getMessagemUser(@PathVariable("user_id") String userId,
-                                                    @PathVariable("mensagem_id") String mensagemId){
-        var mensagem = mensagemService.getMensagemUser(UUID.fromString(userId),UUID.fromString(mensagemId));
-        return ResponseEntity.ok(mensagem);
-    }
 
 }
