@@ -1,6 +1,7 @@
 package ao.solenetech.Chamada.service;
 
 import ao.solenetech.Chamada.Dto.CreatMensagemDto;
+import ao.solenetech.Chamada.Dto.CreateMessagemUserDto;
 import ao.solenetech.Chamada.entity.Mensagem;
 import ao.solenetech.Chamada.entity.User;
 import ao.solenetech.Chamada.repositories.MensagemRepository;
@@ -9,6 +10,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -19,10 +21,10 @@ public class MensagemService {
 
     public Mensagem create(CreatMensagemDto creatMensagemDto) {
         User enviar = userRepository.findById(creatMensagemDto.enviar())
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new RuntimeException("Usuario não encontrado"));
 
         User receber = userRepository.findById(creatMensagemDto.receber())
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new RuntimeException("Usuario não encontrado"));
         Mensagem mensagem = new Mensagem(
                 null,
                 enviar,
@@ -47,5 +49,25 @@ public class MensagemService {
 
     public List<Mensagem> mensagensUser(String userId) {
         return mensagemRepository.findAllByUser(UUID.fromString(userId));
+    }
+
+    public Mensagem createMensagemUser(String userId, CreateMessagemUserDto createMessagemUserDto) {
+        var enviar = userRepository.findById(UUID.fromString(userId))
+                .orElseThrow(()-> new RuntimeException("Usuario não encontrado"));
+        var  receber = userRepository.findById(UUID.fromString(userId))
+                .orElseThrow(()-> new RuntimeException("Usuario não encontrado"));
+
+        Mensagem mensagem = new Mensagem(
+                null,
+                enviar,
+                receber,
+                createMessagemUserDto.numero(),
+                createMessagemUserDto.texto()
+        );
+        return mensagemRepository.save(mensagem);
+    }
+
+    public Optional<Mensagem> getMensagemUser(UUID userId, UUID mensagemId) {
+        return  mensagemRepository.findByUserMessage(userId, mensagemId);
     }
 }
