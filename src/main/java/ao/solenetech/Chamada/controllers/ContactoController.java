@@ -1,6 +1,7 @@
 package ao.solenetech.Chamada.controllers;
 
 import ao.solenetech.Chamada.Dto.CreateContacto;
+import ao.solenetech.Chamada.Dto.UpdateContacto;
 import ao.solenetech.Chamada.entity.Contacto;
 import ao.solenetech.Chamada.service.ContactoService;
 import lombok.AllArgsConstructor;
@@ -35,6 +36,11 @@ public class ContactoController {
         if(contacto.isPresent())
             return ResponseEntity.ok(contacto.get());
         return ResponseEntity.notFound().build();
+    }
+    @PutMapping("{user_id}/contactos/{contacto_id}")
+    public ResponseEntity<Contacto> atualizarContacto(@PathVariable("user_id") String userId, @PathVariable("contacto_id") String contactoId,@RequestBody UpdateContacto updateContacto) {
+        var  contacto = contactoService.atualizarContacto(updateContacto, userId,contactoId);
+        return ResponseEntity.status(HttpStatus.CREATED).body(contacto);
     }
 
 }

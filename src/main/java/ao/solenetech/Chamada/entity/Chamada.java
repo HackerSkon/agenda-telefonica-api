@@ -1,9 +1,17 @@
 package ao.solenetech.Chamada.entity;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.UUID;
 
 @Entity
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
 public class Chamada {
     @Id
     @GeneratedValue
@@ -21,14 +29,4 @@ public class Chamada {
     private String status;
     private String numero;
 
-    public Chamada() {
-    }
-
-    public Chamada(UUID chamadaId, User efectuar, User receber, String status, String numero) {
-        this.chamadaId = chamadaId;
-        this.efectuar = efectuar;
-        this.receber = receber;
-        this.status = status;
-        this.numero = numero;
-    }
 }
