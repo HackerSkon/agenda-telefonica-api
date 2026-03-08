@@ -6,7 +6,12 @@ import ao.solenetech.Chamada.entity.User;
 import ao.solenetech.Chamada.repositories.MensagemRepository;
 import ao.solenetech.Chamada.repositories.UserRepository;
 import lombok.AllArgsConstructor;
+import org.apache.catalina.connector.Response;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.UUID;
 
 @Service
 @AllArgsConstructor
@@ -28,5 +33,13 @@ public class MensagemService {
                 creatMensagemDto.texto()
         );
         return mensagemRepository.save(mensagem);
+    }
+
+    public List<Mensagem> mensagens() {
+        return mensagemRepository.findAll();
+    }
+
+    public List<Mensagem> mensagensEvviadas(String userId) {
+        return mensagemRepository.findByEnviarUserId(UUID.fromString(userId));
     }
 }

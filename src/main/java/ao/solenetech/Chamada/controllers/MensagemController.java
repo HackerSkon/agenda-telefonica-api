@@ -6,10 +6,9 @@ import ao.solenetech.Chamada.service.MensagemService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @AllArgsConstructor
@@ -20,6 +19,11 @@ public class MensagemController {
     public ResponseEntity<Mensagem> createMensagem(@RequestBody CreatMensagemDto creatMensagemDto) {
         var mensagem = mensagemService.create(creatMensagemDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(mensagem);
+    }
+    @GetMapping
+    public ResponseEntity<List<Mensagem>> getMensagens() {
+        var mensagens = mensagemService.mensagens();
+        return ResponseEntity.ok(mensagens);
     }
 
 }

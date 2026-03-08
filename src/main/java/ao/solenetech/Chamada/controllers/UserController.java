@@ -2,8 +2,10 @@ package ao.solenetech.Chamada.controllers;
 
 import ao.solenetech.Chamada.Dto.CreateUserDto;
 import ao.solenetech.Chamada.Dto.UpdatUserDto;
+import ao.solenetech.Chamada.entity.Mensagem;
 import ao.solenetech.Chamada.entity.User;
 import ao.solenetech.Chamada.repositories.UserRepository;
+import ao.solenetech.Chamada.service.MensagemService;
 import ao.solenetech.Chamada.service.UserService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -21,6 +23,7 @@ import java.util.UUID;
 public class UserController {
     private UserService userService;
     private UserRepository userRepository;
+    private MensagemService mensagemService;
 
     @PostMapping
     private ResponseEntity<User> createUser(@RequestBody CreateUserDto createUserDto){
@@ -38,7 +41,8 @@ public class UserController {
         var user = userService.getUserById(userId);
         return user.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
-    public void updateUserById(String userId, UpdatUserDto updateUserDto) {
+    @PostMapping("/{user_id}")
+    public void updateUserById(@PathVariable("user_id") String userId, UpdatUserDto updateUserDto) {
         var userPresent = userRepository.findById(UUID.fromString(userId));
         if(userPresent.isPresent()){
             var user = userPresent.get();
@@ -48,7 +52,11 @@ public class UserController {
 
             userRepository.save(user);
         }
-
+    }
+    @GetMapping("/{user_id}/mensagensenviadas")
+    public ResponseEntity<List<Mensagem>> getMensagens(@PathVariable("user_id") String userId){
+        var mensagens = mensagemService.mensagensEvviadas(userId);
+        return  ResponseEntity.ok(mensagens);
     }
 
 }
