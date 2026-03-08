@@ -54,9 +54,15 @@ public class UserController {
         }
     }
     @GetMapping("/{user_id}/mensagensenviadas")
-    public ResponseEntity<List<Mensagem>> getMensagens(@PathVariable("user_id") String userId){
+    public ResponseEntity<List<Mensagem>> getMensagensEnviadas(@PathVariable("user_id") String userId){
         var mensagens = mensagemService.mensagensEvviadas(userId);
         return  ResponseEntity.ok(mensagens);
     }
+    @GetMapping("/{user_id}/mensagensrecebidas")
+    public ResponseEntity<List<Mensagem>> getMensagensRecebidas(@PathVariable("user_id") String userId){
+        var mensagens = mensagemService.mensagensRecebidas(userId);
+        return  ResponseEntity.ok(mensagens);
+    }
+
 
 }

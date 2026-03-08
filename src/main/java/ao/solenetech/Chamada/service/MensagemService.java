@@ -42,4 +42,8 @@ public class MensagemService {
     public List<Mensagem> mensagensEvviadas(String userId) {
         return mensagemRepository.findByEnviarUserId(UUID.fromString(userId));
     }
+
+    public List<Mensagem> mensagensRecebidas(String userId) {
+        return  mensagemRepository.findByReceberUserId(UUID.fromString(userId));
+    }
 }

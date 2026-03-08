@@ -8,4 +8,5 @@ import java.util.UUID;
 
 public interface MensagemRepository extends JpaRepository<Mensagem, UUID> {
     List<Mensagem> findByEnviarUserId(UUID userId);
+    List<Mensagem> findByReceberUserId(UUID userId);
 }
