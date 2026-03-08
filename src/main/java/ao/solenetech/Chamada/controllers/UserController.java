@@ -5,6 +5,7 @@ import ao.solenetech.Chamada.Dto.UpdatUserDto;
 import ao.solenetech.Chamada.entity.User;
 import ao.solenetech.Chamada.repositories.UserRepository;
 import ao.solenetech.Chamada.service.UserService;
+import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,15 +15,12 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+@AllArgsConstructor
 @RestController
 @RequestMapping("/v1/users")
 public class UserController {
     private UserService userService;
     private UserRepository userRepository;
-
-    public UserController(UserService userService) {
-        this.userService = userService;
-    }
 
     @PostMapping
     private ResponseEntity<User> createUser(@RequestBody CreateUserDto createUserDto){
@@ -47,7 +45,6 @@ public class UserController {
 
             if(updateUserDto.nome() != null)
                 user.setNome(updateUserDto.nome());
-
 
             userRepository.save(user);
         }
