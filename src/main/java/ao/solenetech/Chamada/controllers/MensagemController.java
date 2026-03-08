@@ -2,6 +2,7 @@ package ao.solenetech.Chamada.controllers;
 
 import ao.solenetech.Chamada.Dto.CreatMensagemDto;
 import ao.solenetech.Chamada.Dto.CreateMessagemUserDto;
+import ao.solenetech.Chamada.Dto.UpdateMensagem;
 import ao.solenetech.Chamada.entity.Mensagem;
 import ao.solenetech.Chamada.service.MensagemService;
 import lombok.AllArgsConstructor;
@@ -49,5 +50,11 @@ public class MensagemController {
         var mensagem = mensagemService.getMensagemUser(UUID.fromString(userId),UUID.fromString(mensagemId));
         return ResponseEntity.ok(mensagem);
     }
-
+    @PutMapping("/{user_id}/mensagens/{mensagem_id}")
+    public ResponseEntity<Mensagem> UpdatMessagem(@PathVariable("user_id") String userId,
+                                                  @PathVariable("mensagem_id") String mensagemId,
+                                                  @RequestBody UpdateMensagem updateMensagem){
+        var mensagem = mensagemService.updateMensagemUser(userId,mensagemId,updateMensagem );
+        return ResponseEntity.status(HttpStatus.CREATED).body(mensagem);
+    }
 }

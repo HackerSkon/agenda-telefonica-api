@@ -2,6 +2,7 @@ package ao.solenetech.Chamada.service;
 
 import ao.solenetech.Chamada.Dto.CreatMensagemDto;
 import ao.solenetech.Chamada.Dto.CreateMessagemUserDto;
+import ao.solenetech.Chamada.Dto.UpdateMensagem;
 import ao.solenetech.Chamada.entity.Mensagem;
 import ao.solenetech.Chamada.entity.User;
 import ao.solenetech.Chamada.repositories.MensagemRepository;
@@ -69,5 +70,13 @@ public class MensagemService {
 
     public Optional<Mensagem> getMensagemUser(UUID userId, UUID mensagemId) {
         return  mensagemRepository.findByUserMessage(userId, mensagemId);
+    }
+
+    public Mensagem updateMensagemUser(String userId, String mensagemId, UpdateMensagem updateMensagem) {
+        var mensagem = mensagemRepository.findByUserMessage(UUID.fromString(userId),UUID.fromString(mensagemId))
+                .orElseThrow(()-> new RuntimeException("mensagem nao encontrada"));
+        if(!updateMensagem.texto().isEmpty())
+            mensagem.setTexto(updateMensagem.texto());
+        return mensagemRepository.save(mensagem);
     }
 }
