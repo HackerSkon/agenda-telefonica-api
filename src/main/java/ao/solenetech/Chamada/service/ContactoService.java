@@ -49,4 +49,10 @@ public class ContactoService {
             contacto.setNumero(updateContacto.numero());
         return contactoRepository.save(contacto);
     }
+
+    public void apagarContacto(String userId, String contactoId) {
+        var contacto =  contactoRepository.findByUserUserIdAndContactoId(UUID.fromString(userId), UUID.fromString(contactoId))
+                .orElseThrow(()-> new RuntimeException("Contacto nao existe"));
+        contactoRepository.delete(contacto);
+    }
 }

@@ -42,5 +42,10 @@ public class ContactoController {
         var  contacto = contactoService.atualizarContacto(updateContacto, userId,contactoId);
         return ResponseEntity.status(HttpStatus.CREATED).body(contacto);
     }
+    @DeleteMapping ("{user_id}/contactos/{contacto_id}")
+    public ResponseEntity<Contacto> deleteContacto(@PathVariable("user_id") String userId, @PathVariable("contacto_id") String contactoId) {
+        contactoService.apagarContacto( userId,contactoId);
+        return ResponseEntity.noContent().build();
+    }
 
 }
