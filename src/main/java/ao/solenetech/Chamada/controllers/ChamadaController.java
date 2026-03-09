@@ -39,5 +39,15 @@ public class ChamadaController {
         var chamadas = chamadaService.getChamadasUserEfetuadas(userId);
         return ResponseEntity.ok(chamadas);
     }
+    @DeleteMapping("/{user_id}/chamadas/{chamada_id}")
+    public ResponseEntity<Chamada> deleteChamada(@PathVariable("user_id") String userId, @PathVariable("chamada_id") String chamadaId) {
+        chamadaService.deleteChamadaUser(userId, chamadaId);
+        return ResponseEntity.ok().build();
+    }
+    @GetMapping("/{user_id}/chamadas/{chamada_id}")
+    public ResponseEntity<Chamada> getChamadas(@PathVariable("user_id") String userId, @PathVariable("chamada_id") String chamadaId) {
+        var chamada = chamadaService.getChamadaUser(userId, chamadaId);
+        return ResponseEntity.ok(chamada);
+    }
 
 }

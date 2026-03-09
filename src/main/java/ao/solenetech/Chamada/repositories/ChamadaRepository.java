@@ -26,4 +26,11 @@ public interface ChamadaRepository extends JpaRepository<Chamada, UUID> {
            """)
     List<Chamada> getChamadasByUserIdEfetuadas(@Param("userId") UUID userId);
 
+    @Query("""
+           SELECT DISTINCT c FROM Chamada c
+           WHERE (c.efectuar.userId = :userId
+           OR c.receber.userId = :userId) 
+           AND c.chamadaId =:chamadaId
+           """)
+    Chamada getChamadaByUserId(@Param("userId") UUID userId, @Param("chamadaId") UUID chamadaId);
 }

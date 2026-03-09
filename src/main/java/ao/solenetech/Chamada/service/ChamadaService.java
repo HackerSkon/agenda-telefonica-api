@@ -43,4 +43,15 @@ public class ChamadaService {
     public List<Chamada> getChamadasUserEfetuadas(String userId) {
         return chamadaRepository.getChamadasByUserIdEfetuadas(UUID.fromString(userId));
     }
+
+    public Chamada getChamadaUser(String userId, String chamadaId) {
+        return chamadaRepository.getChamadaByUserId(UUID.fromString(userId), UUID.fromString(chamadaId));
+    }
+
+    public void deleteChamadaUser(String userId, String chamadaId) {
+        var chamada =chamadaRepository.getChamadaByUserId(UUID.fromString(userId), UUID.fromString(chamadaId));
+        if(chamada != null) {
+            chamadaRepository.delete(chamada);
+        }
+    }
 }
