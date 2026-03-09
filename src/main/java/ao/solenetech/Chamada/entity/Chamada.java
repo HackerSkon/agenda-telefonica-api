@@ -1,4 +1,5 @@
 package ao.solenetech.Chamada.entity;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -20,10 +21,12 @@ public class Chamada {
 
     @ManyToOne
     @JoinColumn(name = "efetuar_id")
+    @JsonIgnore
     private User efectuar;
 
     @ManyToOne
     @JoinColumn(name = "receber_id")
+    @JsonIgnore
     private User receber;
 
     private String status;
